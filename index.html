@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Metronome&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-family: Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #f4f4f4;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 2px 10px rgba(0,0,0,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bpm-display {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 15px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="range"] {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="number"] {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 12px 25px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #0078ff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #005fd1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flash {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #ddd;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 20px auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: background 0.05s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.active {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #00cc66;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Metronome&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bpm-display"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="bpmValue"&gt;120&lt;/span&gt; BPM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="range"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id="bpmSlider"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min="30"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max="300"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>value="120"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;br&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id="bpmInput"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min="30"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max="300"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>value="120"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="flash" class="flash"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="toggleButton"&gt;Start&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let bpm = 120;</p>
+<p class="p1">let intervalId = null;</p>
+<p class="p2"><br></p>
+<p class="p1">const slider = document.getElementById("bpmSlider");</p>
+<p class="p1">const input = document.getElementById("bpmInput");</p>
+<p class="p1">const display = document.getElementById("bpmValue");</p>
+<p class="p1">const button = document.getElementById("toggleButton");</p>
+<p class="p1">const flash = document.getElementById("flash");</p>
+<p class="p2"><br></p>
+<p class="p1">const audioContext = new (window.AudioContext || window.webkitAudioContext)();</p>
+<p class="p2"><br></p>
+<p class="p1">function clickSound() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const osc = audioContext.createOscillator();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gain = audioContext.createGain();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.type = "square";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.frequency.value = 1000;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.gain.setValueAtTime(0.15, audioContext.currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.gain.exponentialRampToValueAtTime(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>0.001,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>audioContext.currentTime + 0.05</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.connect(gain);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gain.connect(audioContext.destination);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.start();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>osc.stop(audioContext.currentTime + 0.05);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>flash.classList.add("active");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; flash.classList.remove("active"), 60);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function startMetronome() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const interval = 60000 / bpm;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>intervalId = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clickSound();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, interval);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.textContent = "Stop";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function stopMetronome() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearInterval(intervalId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>intervalId = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.textContent = "Start";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function restartIfRunning() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (intervalId !== null) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>stopMetronome();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>startMetronome();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateBPM(value) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bpm = Math.min(300, Math.max(30, Number(value)));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>slider.value = bpm;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input.value = bpm;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display.textContent = bpm;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>restartIfRunning();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">slider.addEventListener("input", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateBPM(slider.value);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">input.addEventListener("input", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateBPM(input.value);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">button.addEventListener("click", async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await audioContext.resume();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (intervalId === null) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clickSound();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>startMetronome();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>stopMetronome();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
